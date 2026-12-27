@@ -13,3 +13,18 @@ export async function getEquipment() {
     return data ?? [];
     
 }
+
+export async function addEquipment(equipment) {
+
+    const {data, error } = await supabase
+        .from("equipment")
+        .insert(equipment)
+        .select()
+        .single();
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}

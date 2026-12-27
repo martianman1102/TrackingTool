@@ -1,4 +1,4 @@
-import { getEquipment } from "./equipment.js";
+import { getEquipment, addEquipment } from "./equipment.js";
 
 async function init() {
 
@@ -70,5 +70,83 @@ async function init() {
     }
 }
 
-init();
+function SubmitEquipment() {
 
+    const form = document.getElementById("add-equipment-form");
+
+    if (!form) {
+        console.error("Equipment Form Not Found");
+        return;
+    }
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const message = document.getElementById("equipment-form-message");
+
+        const button = form.querySelector('button[type="submit"]');
+
+        const equipment = {
+            tracking_id: document.getElementById(
+                "tracking-id"
+            ).value.trim(),
+
+            equipment_type: document.getElementById(
+                "equipment-type"
+            ).value.trim(),
+
+            equipment_size: document.getElementById(
+                "equipment-size"
+            ).value.trim(),
+
+            serial_number: document.getElementById(
+                "serial-number"
+            ).value.trim() || null,
+
+            description: document.getElementById(
+                "equipment-description"
+            ).value.trim() || null
+        };
+
+        if (
+            !equipment.tracking_id ||
+            !equipment.equipment_type ||
+            !equipment.equipment_size
+        ) {
+            message.textContent = "Please comeplete all required fields";
+            return;
+        }
+
+        button.disabled = true;
+        message.textContent = "Saving Equipment .....";
+
+        try {
+
+            const savedEquipment = await addEquipment(equipment);
+
+            console.log("Equipment Added: ", savedEquipment);
+
+            message.textContent = ` ${savedEquipment.tracking_id} added successfully`;
+
+            form.reset();
+
+            // Refresh the table on the page
+            await init();
+
+        } catch (error) { 
+            console.error(" Error adding equipment: ", error);
+
+            if (error.code === "23505") {
+                message.textContent = "Thise tracking ID already exists";
+            } else {
+                message.textContent = "Unable to add equipment, check console for details.";
+            }
+        } finally {
+            button.disabled = false;
+        }
+    })
+}
+
+init();
+SubmitEquipment();
