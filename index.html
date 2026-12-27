@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tracking Tool</title>
+    </head>
+
+    <section id="equipment-management">
+        <h2>Add Equipment</h2>
+
+        <form id="add-equipment-form">
+            <div>
+                <label for="tracking-id">Tracking ID:</label>
+                <input
+                    type="text"
+                    id="tracking-id"
+                    placeholder="PMP-001"
+                    required
+                >
+            </div>
+            <div>
+                <label for="equipment-type">Equipment Type:</label>
+                <input
+                    type="text"
+                    id="equipment-type"
+                    placeholder="Pump"
+                    required
+                >
+            </div>
+            <div>
+                <label for="equipment-size">Equipment Size</label>
+                <input
+                    type="text"
+                    id="equipment-size"
+                    placeholder="4 in"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="serial-number">Serial Number</label>
+                <input
+                    type="text"
+                    id="serial-number"
+                    placeholder="Optional"
+                >
+            </div>
+            <div>
+                <label for="equipment-description">Description</label>
+                <textarea
+                    id="equipment-description"
+                    placeholder="Optional equipment notes"
+                ></textarea>
+            </div>
+
+            <button type="submit">
+                Add Equipment
+            </button>
+
+            <p id="equipment-form-message" role="status"></p>
+        </form>
+    </section>
+
+    <h1>Equipment Inventory</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tracking ID</th>
+                <th>Equipment Type</th>
+                <th>Size</th>
+                <th>Description</th>
+            </tr>
+        </thr\ead>
+
+        <tbody id="equipment-table"></tbody>
+    </table>
+
+    <script type="module" src="../js/app.js"></script>
+</html>
+
