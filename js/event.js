@@ -1,4 +1,4 @@
-import { supabase } from ""./subase.js";
+import { supabase } from "./subase.js";
 
 //getting locations
 
