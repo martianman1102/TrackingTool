@@ -33,9 +33,51 @@
                     id="event-name"
                     required>
 
-                
+                <label for="event-location">Location</label>
+                <select id="event-location" required>
+                    <option value="">Select Location</option>
+                </select>
+
+                <label for="start-date">Start Date</label>
+                <input
+                    type="date"
+                    id="start-date"
+                    required>
+
+                <label for="end-date">End Date</label>
+                <input
+                    type="date"
+                    id="end-date"
+                    required>
+
+                <label for="event-description">Description</label>
+                <textarea
+                    id="evemt-description"
+                    rows="4"
+                ></textarea>
             </fieldset>
+            
+            <fieldset>
+                <legend>Assign Equipment</legend>
+
+                <p>Select the equipment for this event:</p>
+
+                <div if="equipment-selection">
+                    Loading Equipment...
+                </div>
+            </fieldset>
+
+            <button type="submit" id="save-event">
+                Save Event
+            </button>
+
+            <a href="../index.html">Cancel</a>
+
+            <p id="event-form-message" role="status" aria-live="polite"></p>
+            
         </form>
     </main>
+
+    <script type="module" src="../js/event-form.js"></script>
 </body>
 </html>
