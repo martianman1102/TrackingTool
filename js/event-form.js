@@ -114,8 +114,25 @@ function initializeEventForm() {
                 selectedEquipment
             );
 
-            message.textContent = 
+            message.textContent = '${createdEvent.event_name} has been created!';
+
+            form.requestFullscreen();
+        
+        } catch (error) {
+            console.error("Error creating event: ", error);
+
+            if (createdEvent) {
+                message.textContent = 'Event created, but equipment failed to assign.' + 'check the event in supabase before continuing.';
+
+            } else {
+                message.textContent = 'Unable to create event: ${error.message}';
+
+            }
+
+        } finally {
+
+            saveButton.disabled = false;
         }
-    })
+    });
 
 }
