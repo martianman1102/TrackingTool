@@ -66,6 +66,9 @@ async function loadEquipment() {
     }
 }
 
+
+//Event Submission
+
 function initializeEventForm() {
     const form = document.getElementById("add-event-form")
 
@@ -136,3 +139,31 @@ function initializeEventForm() {
     });
 
 }
+
+//page initialize
+
+async function init() { 
+
+    const message = document.getElementById('event-form-message');
+
+    const saveButton = document.getElementById("save-event");
+
+    saveButton.disabled = true;
+
+    try {
+
+        await Promise.all([loadLocations(), loadEquipment()]);
+
+        saveButton.disabled = false;
+
+    } catch (error) {
+        console.error("Error loading in information: ", error);
+
+        message.textContent = 'Unable to load form data';
+
+    }
+
+    initializeEventForm();
+}
+
+init()
