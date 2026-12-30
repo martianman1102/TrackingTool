@@ -67,5 +67,55 @@ async function loadEquipment() {
 }
 
 function initializeEventForm() {
-    
+    const form = document.getElementById("add-event-form")
+
+    const message = document.getElementById("event-form-message");
+
+    const saveButton = document.getElementById("save-event");
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const eventData = {
+            event_name: document.getElementById("event-name").value.trim(),
+            location_id: document.getElementById("event-location").value,
+            start_date: document.getElementById("start-date").value,
+            end_date: document.getElementById("end-date").value,
+            description: document.getElementById("event-description").value.trim() || null
+        };
+
+        const selectedEquipment = Array.from(document.querySelectAll('#equipment-selection input:checked')).map(checkbox => checkbox.value);
+
+        //validate dates
+        if (eventData.end_date < eventData.start_date) {
+            message.textContent = "End date cannot be earlier than start date.";
+            return;
+        }
+
+        //require one item
+        if (selectedEquipment.length === 0) {
+            message.textContent = "Please select at least one item";
+            return;
+        }
+
+        saveButton.disabled = true;
+        message.textContent = "Saving event....";
+
+        let createdEvent = null;
+
+        try {
+            //create event
+            createdEvent = await createEvent(evenData);
+
+            //assign the equipment
+            await assignEquipment(
+                createdEvent.id,
+                selectedEquipment
+            );
+
+            message.textContent = 
+        }
+    })
+
 }
